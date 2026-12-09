@@ -9,5 +9,33 @@
   "harness_revision": "3c7feca4c5b3db77c2eb837228d8c3240ce17095",
   "repository": "lean4human/L4H-20261209-033030-3A83-LiuQTDSquareRootTriangleInequality",
   "schema": "mathesis.paper-targets.v1",
-  "targets": {}
+  "targets": {
+    "proposition": {
+      "kind": "open-question",
+      "reading": {
+        "en": {
+          "statement": "For density matrices $\\rho$ and $\\sigma$ on the same finite-dimensional complex Hilbert space, Liu's unmeasured quantum triangular discrimination is\n$$\n\\operatorname{QTD}(\\rho,\\sigma)=\\tfrac12\\operatorname{Tr}\\!\\left(\n(\\rho-\\sigma)(\\rho+\\sigma)^{-1/2}(\\rho-\\sigma)(\\rho+\\sigma)^{-1/2}\n\\right).\n$$\n\nDoes the following inequality hold for every triple of density matrices $\\rho_0,\\rho_1,\\rho_2$ on any common finite-dimensional complex Hilbert space?\n$$\n\\sqrt{\\operatorname{QTD}(\\rho_0,\\rho_2)}\n\\le \\sqrt{\\operatorname{QTD}(\\rho_0,\\rho_1)}+\n\\sqrt{\\operatorname{QTD}(\\rho_1,\\rho_2)}.\n$$",
+          "title": "Liu’s Triangle Inequality for the Square Root of Unmeasured Quantum Triangular Discrimination",
+          "value": "The inequality would bound the square root of QTD between two arbitrary density matrices by the costs of passing through any third state. It tests whether this divergence supports the same three-state estimates as a metric."
+        },
+        "zh": {
+          "statement": "对同一有限维复希尔伯特空间上的两个密度矩阵 $\\rho$ 和 $\\sigma$，刘氏未测量量子三角判别定义为\n$$\n\\operatorname{QTD}(\\rho,\\sigma)=\\tfrac12\\operatorname{Tr}\\!\\left(\n(\\rho-\\sigma)(\\rho+\\sigma)^{-1/2}(\\rho-\\sigma)(\\rho+\\sigma)^{-1/2}\n\\right).\n$$\n\n对任意有限维复希尔伯特空间及其上任意三个密度矩阵 $\\rho_0,\\rho_1,\\rho_2$，下列不等式是否成立？\n$$\n\\sqrt{\\operatorname{QTD}(\\rho_0,\\rho_2)}\n\\le \\sqrt{\\operatorname{QTD}(\\rho_0,\\rho_1)}+\n\\sqrt{\\operatorname{QTD}(\\rho_1,\\rho_2)}.\n$$",
+          "title": "未测量量子三角判别平方根的三角不等式",
+          "value": "若该不等式成立，任意两态的量子三角判别平方根便可用经由第三态的两段距离之和控制。该问题检验这种散度能否用于与度量相同的三态估计。"
+        }
+      },
+      "source": {
+        "authors": [
+          "Yupan Liu"
+        ],
+        "locator": "arXiv:2303.01952v5, §1.3, “Improved inequalities on the quantum triangular discrimination”, printed p. 7 (PDF p. 9). Definition 3.1 and its support convention, printed pp. 13–14 (PDF pp. 15–16).",
+        "path": "README.md",
+        "prior_credit": "Yupan Liu defined QTD and posed the three-state inequality on the basis of numerical evidence. TrureTuring formalized a qubit refutation in QuantumTriangularMetricRefutation.result.",
+        "revision": "ecb32794bd2bbd7e21a0a348c2a7c8b2d7215a0f",
+        "sha256": "e65d792dc0da784b94c06c893f0690334d77dc309edcc56c3f5fbad49d266798"
+      },
+      "state": "preparing",
+      "target_digest": "a6d8f966d529b2cc46c6a4e3b857bc9663e92bd99eaf43fd40755a881b519539"
+    }
+  }
 }
