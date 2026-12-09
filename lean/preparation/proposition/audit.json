@@ -1,0 +1,61 @@
+{
+  "clauses": [
+    {
+      "boundary_cases": "At n = 0 the trace is zero. Rank-one and singular states are included for positive dimensions.",
+      "clause": "states",
+      "conclusion": "The square root of QTD on the pair (ρ₀, ρ₂) is at most the sum of its values on (ρ₀, ρ₁) and (ρ₁, ρ₂).",
+      "definitions": "LiuQTD.IsState is positive semidefiniteness together with trace one.",
+      "dependencies": "Mathlib matrix order, Hermitian functional calculus and real powers and square roots.",
+      "hypotheses": "The three states are positive semidefinite and have trace one.",
+      "nonvacuity": "The proposition has admissible states in every positive finite dimension.",
+      "quantifiers": "Every natural dimension n and three complex matrices of the same size are quantified.",
+      "scope_and_credit": "Yupan Liu states the conjecture in arXiv:2303.01952v5 §1.3, printed p. 7. The numerical conjecture also appears in the first March 2023 preprint. Liu's January 2025 thesis labels the same three-state inequality Open Problem 8.16. The journal article restates it in §1.3, p. 13.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "On the kernel the function value is zero. Positive spectral values yield the ordinary inverse square root.",
+      "clause": "qtd",
+      "conclusion": "The square root of QTD on the pair (ρ₀, ρ₂) is at most the sum of its values on (ρ₀, ρ₁) and (ρ₁, ρ₂).",
+      "definitions": "QTD is one half the real trace of D R D R, with D = ρ − σ and R obtained by applying x ↦ x^(−1/2) to ρ + σ on its finite Hermitian spectrum.",
+      "dependencies": "Mathlib matrix order, Hermitian functional calculus and real powers and square roots.",
+      "hypotheses": "The three states are positive semidefinite and have trace one.",
+      "nonvacuity": "The proposition has admissible states in every positive finite dimension.",
+      "quantifiers": "Every natural dimension n and three complex matrices of the same size are quantified.",
+      "scope_and_credit": "Yupan Liu, arXiv:2303.01952v5, Definition 3.1, printed pp. 13–14.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "On the kernel the function value is zero. Positive spectral values yield the ordinary inverse square root.",
+      "clause": "support",
+      "conclusion": "The square root of QTD on the pair (ρ₀, ρ₂) is at most the sum of its values on (ρ₀, ρ₁) and (ρ₁, ρ₂).",
+      "definitions": "QTD is one half the real trace of D R D R, with D = ρ − σ and R obtained by applying x ↦ x^(−1/2) to ρ + σ on its finite Hermitian spectrum.",
+      "dependencies": "Mathlib matrix order, Hermitian functional calculus and real powers and square roots.",
+      "hypotheses": "The three states are positive semidefinite and have trace one.",
+      "nonvacuity": "The proposition has admissible states in every positive finite dimension.",
+      "quantifiers": "Every natural dimension n and three complex matrices of the same size are quantified.",
+      "scope_and_credit": "The support convention immediately follows Liu’s Definition 3.1 on printed p. 14. Rank-deficient sums are covered by the finite spectrum.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "On the kernel the function value is zero. Positive spectral values yield the ordinary inverse square root.",
+      "clause": "triangle",
+      "conclusion": "The square root of QTD on the pair (ρ₀, ρ₂) is at most the sum of its values on (ρ₀, ρ₁) and (ρ₁, ρ₂).",
+      "definitions": "QTD is one half the real trace of D R D R, with D = ρ − σ and R obtained by applying x ↦ x^(−1/2) to ρ + σ on its finite Hermitian spectrum.",
+      "dependencies": "Mathlib matrix order, Hermitian functional calculus and real powers and square roots.",
+      "hypotheses": "The three states are positive semidefinite and have trace one.",
+      "nonvacuity": "TrureTuring gives two rank-one qubit states and a mixed diagonal state whose long-side distance strictly exceeds the sum of its short sides.",
+      "quantifiers": "Every natural dimension n and three complex matrices of the same size are quantified.",
+      "scope_and_credit": "Yupan Liu states the conjecture in arXiv:2303.01952v5 §1.3, printed p. 7. The numerical conjecture also appears in the first March 2023 preprint. Liu's January 2025 thesis labels the same three-state inequality Open Problem 8.16. The journal article restates it in §1.3, p. 13.",
+      "verdict": "matches"
+    }
+  ],
+  "disposition": "supported",
+  "omitted_source_clauses": [],
+  "proposal_digest": "ad23909c132ef79d830bf2c70833d99b92d055b12cce6b7d0c864a33abca7369",
+  "repository": "lean4human/L4H-20261209-033030-3A83-LiuQTDSquareRootTriangleInequality",
+  "reviewer_operation": "site-review-qoim89BEfmfC0lqhVnwRFhPLpSnP_8GqpJJpRIOo9rc",
+  "schema": "mathesis.paper-target-audit.v1",
+  "source_completeness_argument": "The exact frozen English manuscript and Lean file at the administrative review coordinates agree with Liu’s §1.3 three-state inequality, the density-matrix convention of §2.2 and the support convention of Definition 3.1 in arXiv:2303.01952v5. The journal article §1.3 and Liu’s thesis Open Problem 8.16 corroborate the same conjecture. For Hermitian D and R, the trace of D R D R is real by adjoint and cyclicity, so taking its real part preserves the formula. The Lean target retains the conjectured inequality as a proposition. The refutation is credited to the pinned TrureTuring declaration.",
+  "source_digest": "e65d792dc0da784b94c06c893f0690334d77dc309edcc56c3f5fbad49d266798",
+  "target_id": "proposition"
+}

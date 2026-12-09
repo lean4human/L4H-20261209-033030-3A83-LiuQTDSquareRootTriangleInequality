@@ -1,0 +1,93 @@
+{
+  "clauses": [
+    {
+      "excerpt": "All three matrices have the same size $n\\times n$ over $\\mathbb{C}$, are positive semidefinite and have trace one.",
+      "id": "states",
+      "lean_fragment": "∀ (n : ℕ) (ρ₀ ρ₁ ρ₂ : Matrix (Fin n) (Fin n) ℂ),\n    LiuQTD.IsState ρ₀ → LiuQTD.IsState ρ₁ → LiuQTD.IsState ρ₂ →",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "\\operatorname{QTD}(\\rho,\\sigma)=\\tfrac12\\operatorname{Tr}\\!\\left(",
+      "id": "qtd",
+      "lean_fragment": "(1 / 2 : ℝ) * (Matrix.trace ((ρ - σ) * inverseRoot * (ρ - σ) * inverseRoot)).re",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "acts by the inverse square root on the support of the sum and by zero on its kernel.",
+      "id": "support",
+      "lean_fragment": "let inverseRoot := cfc (fun x : ℝ => x ^ (-(1 / 2 : ℝ))) (ρ + σ)",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "\\sqrt{\\operatorname{QTD}(\\rho_0,\\rho_2)}\n\\le \\sqrt{\\operatorname{QTD}(\\rho_0,\\rho_1)}+",
+      "id": "triangle",
+      "lean_fragment": "Real.sqrt (LiuQTD.divergence ρ₀ ρ₂) ≤\n        Real.sqrt (LiuQTD.divergence ρ₀ ρ₁) + Real.sqrt (LiuQTD.divergence ρ₁ ρ₂)",
+      "source": "README.md"
+    }
+  ],
+  "environment": {
+    "lean_toolchain": "leanprover/lean4:v4.35.0",
+    "mathlib_revision": "56a005855ea17e0b0958f73ec801ae140b0a1679"
+  },
+  "kind": "open-question",
+  "producer_operation": "site-publication-ecb32794bd2bbd7e21a0a348c2a7c8b2d7215a0f",
+  "reading": {
+    "en": {
+      "contribution": "The target states the triangle inequality for every finite-dimensional density-matrix triple using Liu’s support convention. The pinned TrureTuring result refutes it using three qubit states.",
+      "credit": "Yupan Liu states the conjecture in arXiv:2303.01952v5 §1.3, printed p. 7. The numerical conjecture also appears in the first March 2023 preprint. Liu's January 2025 thesis labels the same three-state inequality Open Problem 8.16. The journal article restates it in §1.3, p. 13.",
+      "motivation": "The classical triangular discrimination has a metric square root. Liu asks whether the corresponding three-state inequality extends to the unmeasured quantum divergence.",
+      "statement": "For density matrices $\\rho$ and $\\sigma$ on the same finite-dimensional complex Hilbert space, Liu's unmeasured quantum triangular discrimination is\n$$\n\\operatorname{QTD}(\\rho,\\sigma)=\\tfrac12\\operatorname{Tr}\\!\\left(\n(\\rho-\\sigma)(\\rho+\\sigma)^{-1/2}(\\rho-\\sigma)(\\rho+\\sigma)^{-1/2}\n\\right).\n$$\n\nDoes the following inequality hold for every triple of density matrices $\\rho_0,\\rho_1,\\rho_2$ on any common finite-dimensional complex Hilbert space?\n$$\n\\sqrt{\\operatorname{QTD}(\\rho_0,\\rho_2)}\n\\le \\sqrt{\\operatorname{QTD}(\\rho_0,\\rho_1)}+\n\\sqrt{\\operatorname{QTD}(\\rho_1,\\rho_2)}.\n$$",
+      "title": "Liu’s Triangle Inequality for the Square Root of Unmeasured Quantum Triangular Discrimination"
+    },
+    "zh": {
+      "contribution": "Lean 目标量化所有有限维密度矩阵三元组，并保留支撑上的逆平方根。固定版本的 TrureTuring 用三个单量子比特态否证该不等式。",
+      "credit": "原提问者为 Yupan Liu。同一不等式见 2023 年 arXiv v1、2025 年 arXiv v5 第 1.3 节、期刊版第 1.3 节及博士论文开放问题 8.16。形式化反例归于 TrureTuring。",
+      "motivation": "经典三角判别的平方根是度量。刘在数值实验的基础上提出未测量量子三角判别平方根的三态不等式。",
+      "statement": "对同一有限维复希尔伯特空间上的两个密度矩阵 $\\rho$ 和 $\\sigma$，刘氏未测量量子三角判别定义为\n$$\n\\operatorname{QTD}(\\rho,\\sigma)=\\tfrac12\\operatorname{Tr}\\!\\left(\n(\\rho-\\sigma)(\\rho+\\sigma)^{-1/2}(\\rho-\\sigma)(\\rho+\\sigma)^{-1/2}\n\\right).\n$$\n\n对任意有限维复希尔伯特空间及其上任意三个密度矩阵 $\\rho_0,\\rho_1,\\rho_2$，下列不等式是否成立？\n$$\n\\sqrt{\\operatorname{QTD}(\\rho_0,\\rho_2)}\n\\le \\sqrt{\\operatorname{QTD}(\\rho_0,\\rho_1)}+\n\\sqrt{\\operatorname{QTD}(\\rho_1,\\rho_2)}.\n$$",
+      "title": "未测量量子三角判别平方根的三角不等式"
+    }
+  },
+  "repository": "lean4human/L4H-20261209-033030-3A83-LiuQTDSquareRootTriangleInequality",
+  "review_scope": {
+    "boundary_cases": "On the kernel the function value is zero. Positive spectral values yield the ordinary inverse square root. Dimension zero admits no trace-one matrix.",
+    "correspondence": {
+      "conclusion": "The square root of QTD on the pair (ρ₀, ρ₂) is at most the sum of its values on (ρ₀, ρ₁) and (ρ₁, ρ₂).",
+      "correspondence": "The frozen manuscript and the Lean target preserve the coefficient, matrix factor order, support convention, domain and inequality direction of Definition 3.1 and §1.3.",
+      "definitions": "QTD is one half the real trace of D R D R, with D = ρ − σ and R obtained by applying x ↦ x^(−1/2) to ρ + σ on its finite Hermitian spectrum.",
+      "hypotheses": "All three matrices are positive semidefinite and have trace one on the same finite-dimensional complex Hilbert space.",
+      "reviewer": "site-review-qoim89BEfmfC0lqhVnwRFhPLpSnP_8GqpJJpRIOo9rc",
+      "scope": "This is the universal three-state assertion for unmeasured QTD. The measured-QTD metric suggestion and the two inequalities involving QJS₂ concern separate targets.",
+      "source_statement": "Yupan Liu states the conjecture in arXiv:2303.01952v5 §1.3, printed p. 7. The numerical conjecture also appears in the first March 2023 preprint. Liu's January 2025 thesis labels the same three-state inequality Open Problem 8.16. The journal article restates it in §1.3, p. 13."
+    },
+    "dependencies": "Mathlib matrix order, Hermitian functional calculus and real powers and square roots.",
+    "domains": "Every natural dimension n and three complex matrices of the same size are quantified.",
+    "nonvacuity": "Dimension one admits the density matrix [1]. In dimension two the pinned counterexample gives three explicit states.",
+    "preparer": "site-publication-ecb32794bd2bbd7e21a0a348c2a7c8b2d7215a0f",
+    "reviewer": "site-review-qoim89BEfmfC0lqhVnwRFhPLpSnP_8GqpJJpRIOo9rc",
+    "source_sha256": "e65d792dc0da784b94c06c893f0690334d77dc309edcc56c3f5fbad49d266798",
+    "target_digest": "a6d8f966d529b2cc46c6a4e3b857bc9663e92bd99eaf43fd40755a881b519539"
+  },
+  "schema": "mathesis.paper-target-proposal.v1",
+  "source": {
+    "authors": [
+      "Yupan Liu"
+    ],
+    "locator": "arXiv:2303.01952v5, §1.3, “Improved inequalities on the quantum triangular discrimination”, printed p. 7 (PDF p. 9). Definition 3.1 and its support convention, printed pp. 13–14 (PDF pp. 15–16).",
+    "path": "README.md",
+    "prior_credit": "Yupan Liu defined QTD and posed the three-state inequality on the basis of numerical evidence. TrureTuring formalized a qubit refutation in QuantumTriangularMetricRefutation.result.",
+    "revision": "ecb32794bd2bbd7e21a0a348c2a7c8b2d7215a0f",
+    "sha256": "e65d792dc0da784b94c06c893f0690334d77dc309edcc56c3f5fbad49d266798"
+  },
+  "source_digest": "e65d792dc0da784b94c06c893f0690334d77dc309edcc56c3f5fbad49d266798",
+  "sources": {
+    "README.md": {
+      "sha256": "e65d792dc0da784b94c06c893f0690334d77dc309edcc56c3f5fbad49d266798"
+    }
+  },
+  "target": {
+    "lean": "import Mathlib.Analysis.Matrix.HermitianFunctionalCalculus\nimport Mathlib.Analysis.Matrix.Order\nimport Mathlib.Analysis.SpecialFunctions.Pow.Real\n\nopen scoped ComplexOrder\n\n/-- A finite-dimensional density matrix. -/\ndef LiuQTD.IsState {n : ℕ} (ρ : Matrix (Fin n) (Fin n) ℂ) : Prop :=\n  ρ.PosSemidef ∧ ρ.trace = 1\n\n/-- Liu's unmeasured QTD. The inverse square root is zero on the kernel. -/\nnoncomputable def LiuQTD.divergence {n : ℕ} (ρ σ : Matrix (Fin n) (Fin n) ℂ) : ℝ :=\n  let inverseRoot := cfc (fun x : ℝ => x ^ (-(1 / 2 : ℝ))) (ρ + σ)\n  (1 / 2 : ℝ) * (Matrix.trace ((ρ - σ) * inverseRoot * (ρ - σ) * inverseRoot)).re\n\ndef wishpool_target_prop : Prop :=\n  ∀ (n : ℕ) (ρ₀ ρ₁ ρ₂ : Matrix (Fin n) (Fin n) ℂ),\n    LiuQTD.IsState ρ₀ → LiuQTD.IsState ρ₁ → LiuQTD.IsState ρ₂ →\n      Real.sqrt (LiuQTD.divergence ρ₀ ρ₂) ≤\n        Real.sqrt (LiuQTD.divergence ρ₀ ρ₁) + Real.sqrt (LiuQTD.divergence ρ₁ ρ₂)\n",
+    "state": "preparing",
+    "target_digest": "a6d8f966d529b2cc46c6a4e3b857bc9663e92bd99eaf43fd40755a881b519539"
+  },
+  "target_id": "proposition"
+}
