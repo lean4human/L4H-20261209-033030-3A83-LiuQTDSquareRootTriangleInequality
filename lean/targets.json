@@ -24,6 +24,30 @@
           "value": "若该不等式成立，任意两态的量子三角判别平方根便可用经由第三态的两段距离之和控制。该问题检验这种散度能否用于与度量相同的三态估计。"
         }
       },
+      "review": {
+        "boundary_cases": "On the kernel the function value is zero. Positive spectral values yield the ordinary inverse square root. Dimension zero admits no trace-one matrix.",
+        "correspondence": {
+          "conclusion": "The square root of QTD on the pair (ρ₀, ρ₂) is at most the sum of its values on (ρ₀, ρ₁) and (ρ₁, ρ₂).",
+          "correspondence": "The frozen manuscript and the Lean target preserve the coefficient, matrix factor order, support convention, domain and inequality direction of Definition 3.1 and §1.3.",
+          "definitions": "QTD is one half the real trace of D R D R, with D = ρ − σ and R obtained by applying x ↦ x^(−1/2) to ρ + σ on its finite Hermitian spectrum.",
+          "hypotheses": "All three matrices are positive semidefinite and have trace one on the same finite-dimensional complex Hilbert space.",
+          "reviewer": "site-review-qoim89BEfmfC0lqhVnwRFhPLpSnP_8GqpJJpRIOo9rc",
+          "scope": "This is the universal three-state assertion for unmeasured QTD. The measured-QTD metric suggestion and the two inequalities involving QJS₂ concern separate targets.",
+          "source_statement": "Yupan Liu states the conjecture in arXiv:2303.01952v5 §1.3, printed p. 7. The numerical conjecture also appears in the first March 2023 preprint. Liu's January 2025 thesis labels the same three-state inequality Open Problem 8.16. The journal article restates it in §1.3, p. 13."
+        },
+        "dependencies": "Mathlib matrix order, Hermitian functional calculus and real powers and square roots.",
+        "domains": "Every natural dimension n and three complex matrices of the same size are quantified.",
+        "evidence": {
+          "audit_sha256": "7816377a1da0b5a796b0bfe995c2c9dcf2b02dea4ee927ba86fcfb214b3dcf5a",
+          "owner_pull_request": 1,
+          "proposal_sha256": "ad23909c132ef79d830bf2c70833d99b92d055b12cce6b7d0c864a33abca7369"
+        },
+        "nonvacuity": "Dimension one admits the density matrix [1]. In dimension two the pinned counterexample gives three explicit states.",
+        "preparer": "site-publication-ecb32794bd2bbd7e21a0a348c2a7c8b2d7215a0f",
+        "reviewer": "site-review-qoim89BEfmfC0lqhVnwRFhPLpSnP_8GqpJJpRIOo9rc",
+        "source_sha256": "e65d792dc0da784b94c06c893f0690334d77dc309edcc56c3f5fbad49d266798",
+        "target_digest": "a6d8f966d529b2cc46c6a4e3b857bc9663e92bd99eaf43fd40755a881b519539"
+      },
       "source": {
         "authors": [
           "Yupan Liu"
@@ -34,7 +58,7 @@
         "revision": "ecb32794bd2bbd7e21a0a348c2a7c8b2d7215a0f",
         "sha256": "e65d792dc0da784b94c06c893f0690334d77dc309edcc56c3f5fbad49d266798"
       },
-      "state": "preparing",
+      "state": "ready",
       "target_digest": "a6d8f966d529b2cc46c6a4e3b857bc9663e92bd99eaf43fd40755a881b519539"
     }
   }
